@@ -1,9 +1,17 @@
 # Galeri Screenshot PratamaMotorJava
 
-Letakkan hasil tangkapan layar aplikasi pada folder ini sesuai nama file yang direferensikan oleh `README.md` di root repository:
+Daftar tangkapan layar antarmuka yang ditautkan ke bagian **4. Galeri Antarmuka (UI/UX Showcase)** pada [`README.md`](../../README.md):
 
-1. `01-beranda-bento.png` — Beranda Bento UI (Dashboard Operasional & Grafik Omzet)
-2. `02-kasir-servis-struk.png` — Kasir & Servis Terpusat (`[JASA]` + `[PART]`) beserta pratinjau Struk Thermal 80mm
-3. `03-barang-masuk-hpp.png` — Barang Masuk (Restock) & Audit Trail Perubahan HPP
-4. `04-master-data.png` — Master Data Tersentralisasi (Sparepart, Jasa Servis, Mekanik, Pengguna & Kategori)
-5. `05-owner-mobile-pwa.png` — Owner Mobile PWA (`Ananda Dewa Pratama` — Ringkasan Omzet, Laba Bersih & Alert HPP)
+### Desktop Workshop & POS Client
+1. `login.png` — Layar Login Desktop Client (JWT RBAC)
+2. `beranda.png` — Beranda Bento UI (`DB01`)
+3. `kasir-pos.png` — Kasir & Servis Terpusat (`POS01`) + Struk Thermal 80mm
+4. `barang-masuk-stok.png` — Barang Masuk (Restock) & Audit HPP (`INB01`)
+5. `master-data.png` — Master Data Tersentralisasi (`MST01`)
+6. `laporan-keuangan.png` — Laporan Keuangan & Komisi Mekanik (`RPT01`)
+
+### Owner Mobile PWA
+7. `dashboard-pwa.png` — Ringkasan Dashboard Owner PWA
+8. `alert-hpp-pwa.png` — Alert Perubahan HPP & Verifikasi Owner
+9. `komisi-mekanik-pwa.png` — Rekapitulasi Komisi Mekanik PWA
+10. `stok-kritis-pwa.png` — Peringatan Stok Kritis Sparepart PWA

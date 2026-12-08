@@ -98,20 +98,34 @@ Setiap penerimaan barang masuk melalui modul **Barang Masuk (Restock)** mencatat
 
 > Desain antarmuka mengadopsi tata letak **Bento UI** yang bersih, tipografi modern, ikon vektor **Lucide SVG**, dan palet warna korporat terstandar (`#1B365D`, `#005A9C`, `#60C1E5`, `#A0E0EF`).
 
-| 1. Beranda Bento UI (`DB01`) | 2. Kasir & Servis + Struk 80mm (`POS01`) |
-| :---: | :---: |
-| ![Beranda Bento UI](docs/screenshots/01-beranda-bento.png) | ![Kasir & Servis + Struk 80mm](docs/screenshots/02-kasir-servis-struk.png) |
-| Ringkasan omzet, laba kotor, kehadiran mekanik, grafik mingguan, & peringatan stok minimum. | Input cepat `[JASA]` + `[PART]` dengan barcode `F2`, checkout `F12`, cetak thermal 80mm & PDF. |
+### Desktop Workshop & POS Client (`desktop-client/`)
 
-| 3. Audit HPP Barang Masuk (`INB01`) | 4. Master Data Tersentralisasi (`MST01`) |
+| Login Desktop | Beranda Bento UI (`DB01`) |
 | :---: | :---: |
-| ![Audit HPP Barang Masuk](docs/screenshots/03-barang-masuk-hpp.png) | ![Master Data Tersentralisasi](docs/screenshots/04-master-data.png) |
-| Penerimaan restock sparepart dan jejak audit perubahan HPP otomatis. | Pengelolaan terpusat Katalog Sparepart, Jasa Servis, Mekanik, Pengguna & Kategori. |
+| ![Login Desktop](docs/screenshots/login.png) | ![Beranda Bento UI](docs/screenshots/beranda.png) |
+| Layar otentikasi JWT RBAC untuk Owner, Service Advisor, dan Kasir. | Ringkasan omzet, laba kotor, kehadiran mekanik, grafik mingguan, & peringatan stok minimum. |
 
-| 5. Owner Mobile PWA (`Ananda Dewa Pratama`) |
-| :---: |
-| ![Owner Mobile PWA](docs/screenshots/05-owner-mobile-pwa.png) |
-| Pemantauan mobile real-time untuk omzet harian, transaksi kasir, komisi mekanik, stok kritis, & verifikasi alert HPP. |
+| Kasir & Servis Terpusat (`POS01`) | Barang Masuk & Audit HPP (`INB01`) |
+| :---: | :---: |
+| ![Kasir POS](docs/screenshots/kasir-pos.png) | ![Barang Masuk & Stok](docs/screenshots/barang-masuk-stok.png) |
+| Input cepat `[JASA]` + `[PART]` dengan barcode `F2`, checkout `F12`, cetak thermal 80mm & PDF. | Penerimaan restock sparepart dan jejak audit perubahan HPP otomatis. |
+
+| Master Data Tersentralisasi (`MST01`) | Laporan Keuangan (`RPT01`) |
+| :---: | :---: |
+| ![Master Data](docs/screenshots/master-data.png) | ![Laporan Keuangan](docs/screenshots/laporan-keuangan.png) |
+| Pengelolaan terpusat Katalog Sparepart, Jasa Servis, Mekanik, Pengguna & Kategori. | Rekapitulasi omzet, HPP sparepart, komisi mekanik, dan laba kotor bersih per periode. |
+
+### Owner Mobile PWA (`owner-mobile-web/` — Ananda Dewa Pratama)
+
+| Ringkasan Dashboard PWA | Alert Perubahan HPP |
+| :---: | :---: |
+| ![Dashboard PWA](docs/screenshots/dashboard-pwa.png) | ![Alert HPP PWA](docs/screenshots/alert-hpp-pwa.png) |
+| Pemantauan real-time omzet, laba kotor bersih, piutang tempo, & transaksi hari ini. | Notifikasi perubahan harga modal supplier beserta aksi verifikasi **"Tandai Sudah Dicek"**. |
+
+| Komisi Mekanik PWA | Peringatan Stok Kritis PWA |
+| :---: | :---: |
+| ![Komisi Mekanik PWA](docs/screenshots/komisi-mekanik-pwa.png) | ![Stok Kritis PWA](docs/screenshots/stok-kritis-pwa.png) |
+| Akumulasi komisi mekanik otomatis per periode dari transaksi jasa servis. | Daftar sparepart di bawah batas stok minimum lengkap dengan lokasi rak penyimpanan. |
 
 ---
 

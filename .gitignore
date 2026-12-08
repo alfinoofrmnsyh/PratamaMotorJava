@@ -1,0 +1,39 @@
+# Build & Package Artifacts
+target/
+dist/
+out/
+build/
+*.exe
+*.msi
+*.jar
+*.war
+*.ear
+*.class
+
+# Logs & Temporary Files
+*.log
+logs/
+*.tmp
+PratamaMotor_Receipts/
+
+# Environment & Production Secrets
+.env
+.env.*
+!.env.example
+application-prod.yml
+application-local.yml
+*-prod.yml
+*-local.yml
+
+# IDEs & Editors
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1B365D" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Pratama Motor — Owner Monitor PWA</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="assets/logo_pratama_motor.png" />
+    <link rel="apple-touch-icon" href="assets/logo_pratama_motor.png" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- LOGIN SCREEN -->
+    <main id="loginScreen" class="login-shell">
+        <section class="login-hero-card">
+            <div class="brand-row">
+                <img src="assets/logo_white_mark.png" alt="Logo Pratama Motor" class="brand-logo" />
+                <div>
+                    <h1 class="brand-title">PRATAMA MOTOR</h1>
+                    <p class="brand-sub">Owner Real-Time Monitor PWA</p>
+                </div>
+            </div>
+            <p class="hero-copy">
+                Pantau omzet kasir &amp; servis harian, laba kotor bersih, alert perubahan HPP supplier, komisi mekanik, dan stok sparepart kritis langsung dari smartphone Anda.
+            </p>
+        </section>
+
+        <section class="card form-card">
+            <h2>Masuk Sebagai Owner (ADMIN)</h2>
+            <p class="muted">Khusus akun pemilik bengkel <strong>Ananda Dewa Pratama</strong> dengan peran <strong>ADMIN</strong>.</p>
+
+            <label class="field-label" for="apiBaseUrl">Alamat API Bengkel</label>
+            <input id="apiBaseUrl" class="input" type="url" placeholder="http://192.168.1.10:8080" />
+
+            <label class="field-label" for="username">Username Owner</label>
+            <input id="username" class="input" type="text" placeholder="admin atau owner" autocomplete="username" />
+
+            <label class="field-label" for="password">Password</label>
+            <input id="password" class="input" type="password" placeholder="Masukkan password" autocomplete="current-password" />
+
+            <p id="loginError" class="error-text hidden"></p>
+
+            <button id="btnLogin" class="btn-primary btn-with-icon" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                    <polyline points="10 17 15 12 10 7"/>
+                    <line x1="15" x2="3" y1="12" y2="12"/>
+                </svg>
+                <span>Masuk Dashboard Owner</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- OWNER DASHBOARD SHELL -->
+    <main id="appScreen" class="app-shell hidden">
+        <header class="app-topbar">
+            <div class="topbar-left">
+                <div id="ownerAvatar" class="owner-avatar-badge" aria-label="Inisial Pemilik">AD</div>
+                <div>
+                    <div id="ownerGreeting" class="topbar-title">Ananda Dewa Pratama</div>
+                    <div id="lastUpdated" class="topbar-sub">Menghubungkan ke server...</div>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button id="btnRefresh" class="btn-icon" title="Muat ulang data" aria-label="Muat ulang data">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                        <path d="M21 3v5h-5"/>
+                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                        <path d="M8 16H3v5"/>
+                    </svg>
+                </button>
+                <button id="btnLogout" class="btn-logout btn-with-icon" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" x2="9" y1="12" y2="12"/>
+                    </svg>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="date-filter-bar card">
+            <div class="filter-inputs">
+                <div>
+                    <label class="mini-label" for="fromDate">Dari</label>
+                    <input id="fromDate" class="input-sm" type="date" />
+                </div>
+                <div>
+                    <label class="mini-label" for="toDate">Sampai</label>
+                    <input id="toDate" class="input-sm" type="date" />
+                </div>
+                <button id="btnApplyFilter" class="btn-sm-primary btn-with-icon" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                    </svg>
+                    <span>Terapkan</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB RINGKASAN -->
+        <section id="tabRingkasan" class="tab-panel">
+            <div class="kpi-grid">
+                <article class="kpi-card accent-ocean">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Omzet Hari Ini</span>
+                        <span class="kpi-icon-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <strong id="kpiOmzetToday" class="kpi-value">Rp 0</strong>
+                    <span id="kpiTxPeriod" class="kpi-sub">0 transaksi hari ini</span>
+                </article>
+                <article class="kpi-card accent-cyan">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Laba Kotor Bersih</span>
+                        <span class="kpi-icon-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 3v18h18"/>
+                                <path d="m19 9-5 5-4-4-3 3"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <strong id="kpiLabaBersih" class="kpi-value">Rp 0</strong>
+                    <span id="kpiLabaToday" class="kpi-sub">Hari ini: Rp 0</span>
+                </article>
+                <article class="kpi-card accent-navy">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Piutang Tempo Aktif</span>
+                        <span class="kpi-icon-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="14" x="2" y="5" rx="2"/>
+                                <line x1="2" x2="22" y1="10" y2="10"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <strong id="kpiPiutang" class="kpi-value">Rp 0</strong>
+                    <span class="kpi-sub">Tagihan tempo berjalan</span>
+                </article>
+                <article class="kpi-card accent-aqua">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Mekanik Hadir</span>
+                        <span class="kpi-icon-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <strong id="kpiMekanik" class="kpi-value">0 / 0</strong>
+                    <span id="kpiStokAlertCount" class="kpi-sub">0 sparepart stok menipis</span>
+                </article>
+            </div>
+
+            <!-- Alert Perubahan HPP Terbaru -->
+            <div id="hppSummaryBanner" class="card hpp-alert-card hidden">
+                <div class="card-header">
+                    <div class="header-title-with-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+                            <path d="M12 9v4"/>
+                            <path d="M12 17h.01"/>
+                        </svg>
+                        <h3>Alert Perubahan HPP Terbaru</h3>
+                    </div>
+                    <span id="hppAlertCountBadge" class="badge-navy">0 Baru</span>
+                </div>
+                <div id="hppAlertPreviewList" class="stack-list"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="header-title-with-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                            <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                            <path d="M10 9H8"/>
+                            <path d="M16 13H8"/>
+                            <path d="M16 17H8"/>
+                        </svg>
+                        <h3>Ringkasan Keuangan Periode</h3>
+                    </div>
+                </div>
+                <div class="finance-rows">
+                    <div class="fin-row"><span>Total Omzet</span><strong id="finOmzet">Rp 0</strong></div>
+                    <div class="fin-row"><span>Total HPP Sparepart</span><strong id="finHpp">Rp 0</strong></div>
+                    <div class="fin-row"><span>Total Komisi Mekanik</span><strong id="finKomisi">Rp 0</strong></div>
+                    <div class="fin-row highlight"><span>Laba Kotor Bersih</span><strong id="finNet">Rp 0</strong></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="header-title-with-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="8" cy="21" r="1"/>
+                            <circle cx="19" cy="21" r="1"/>
+                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                        </svg>
+                        <h3>Transaksi Kasir &amp; Servis Hari Ini</h3>
+                    </div>
+                    <span id="todayTxBadge" class="badge-ocean">0 Nota</span>
+                </div>
+                <div id="todayTxList" class="stack-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB AUDIT HPP -->
+        <section id="tabHpp" class="tab-panel hidden">
+            <div class="card">
+                <div class="card-header">
+                    <div class="header-title-with-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+                            <path d="M12 9v4"/>
+                            <path d="M12 17h.01"/>
+                        </svg>
+                        <h3>Alert Perubahan HPP Terbaru</h3>
+                    </div>
+                    <span id="hppTabBadge" class="badge-navy">0 Item</span>
+                </div>
+                <div id="hppFullList" class="stack-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB KOMISI MEKANIK -->
+        <section id="tabKomisi" class="tab-panel hidden">
+            <div class="card">
+                <div class="card-header">
+                    <div class="header-title-with-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                        <h3>Komisi Mekanik (Periode Terpilih)</h3>
+                    </div>
+                </div>
+                <div id="mechanicCommissionList" class="stack-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB STOK KRITIS -->
+        <section id="tabStok" class="tab-panel hidden">
+            <div class="card">
+                <div class="card-header">
+                    <div class="header-title-with-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m7.5 4.27 9 5.15"/>
+                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                            <path d="m3.3 7 8.7 5 8.7-5"/>
+                            <path d="M12 22V12"/>
+                        </svg>
+                        <h3>Peringatan Stok Sparepart Minimum</h3>
+                    </div>
+                    <span id="lowStockBadge" class="badge-navy">0 Item</span>
+                </div>
+                <div id="lowStockList" class="stack-list"></div>
+            </div>
+        </section>
+
+        <nav class="bottom-nav">
+            <button class="bnav-btn active" data-tab="tabRingkasan" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="7" height="9" x="3" y="3" rx="1"/>
+                    <rect width="7" height="5" x="14" y="3" rx="1"/>
+                    <rect width="7" height="9" x="14" y="12" rx="1"/>
+                    <rect width="7" height="5" x="3" y="16" rx="1"/>
+                </svg>
+                <span>Ringkasan</span>
+            </button>
+            <button class="bnav-btn" data-tab="tabHpp" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+                    <path d="M12 9v4"/>
+                    <path d="M12 17h.01"/>
+                </svg>
+                <span>Alert HPP</span>
+            </button>
+            <button class="bnav-btn" data-tab="tabKomisi" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+                <span>Komisi</span>
+            </button>
+            <button class="bnav-btn" data-tab="tabStok" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7.5 4.27 9 5.15"/>
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                    <path d="M12 22V12"/>
+                </svg>
+                <span>Stok Kritis</span>
+            </button>
+        </nav>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

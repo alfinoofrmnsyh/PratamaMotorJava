@@ -1,0 +1,22 @@
+{
+  "name": "Pratama Motor Owner Monitor",
+  "short_name": "Pratama Owner",
+  "description": "Pantauan Omzet Kasir & Servis, Laba Kotor, Alert Perubahan HPP, Komisi Mekanik, dan Stok Sparepart Bengkel Motor Pratama Motor.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F9FC",
+  "theme_color": "#1B365D",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/logo_pratama_motor.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo_pratama_motor.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
